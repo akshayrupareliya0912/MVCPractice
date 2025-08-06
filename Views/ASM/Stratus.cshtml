@@ -1,0 +1,70 @@
+﻿@{
+    ViewData["Title"] = "Stratus";
+    Layout = "_ASMLayout";
+
+}
+@{
+    List
+   <int>
+       integerList = new List<int> (){1, 2, 3, 4, 5, 6, 7, 8, 9, 10};
+    string[] members = { "Akshay", "Siddhi", "Lucky"};
+}
+
+<html>
+<body><center>
+        <h4>Stratus_Technologies</h4>
+    </center>
+    @for (var i = 1; i < 10; i++)
+    {
+        <p>for @i</p>
+    }
+    @foreach (var name in members )
+    {
+        <p>Student name:- @name</p>
+    }
+    @{
+        ViewData["Title"] = "Employees from ViewBag";
+        Layout = "_ASMLayout"; // Or null if no layout used
+
+        var employees = ViewBag.Employees as List<Dictionary<string, string>>;
+    }
+@{
+    IEnumerable
+    <int>
+        QuerySyntax = from obj in integerList
+        where obj > 5
+        select obj;
+
+        foreach (var item in QuerySyntax)
+        {
+            <p>@item</p>
+        }
+}
+    @DateTime.Now.Month
+    <br></br>
+    @DateTime.Now
+    @if (employees != null && employees.Count > 0)
+    {
+        <table border="1">
+            <tr>
+                <th>Name</th>
+                <th>Gender</th>
+                <th>City</th>
+            </tr>
+            @foreach (var emp in employees)
+            {
+                <tr>
+                    <td>@emp["Name"]</td>
+                    <td>@emp["Gender"]</td>
+                    <td>@emp["City"]</td>
+                </tr>
+            }
+        </table>
+    }
+    else
+    {
+        <p>No data found.</p>
+    }
+</body>
+</html>
+<p><a href="https://www.ssminfotech.biz/stratus">updated Stratus</a></p>
